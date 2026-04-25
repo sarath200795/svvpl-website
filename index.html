@@ -756,9 +756,9 @@
             { category: "Studs & Markings", name: "Solar Road Studs", desc: "Type: With Shank | Color: Red/Yellow", img: "solar-stud.jpg" },
             { category: "Studs & Markings", name: "Solar Road Studs", desc: "Type: Without Shank | Color: Red/Yellow", img: "solar-stud.jpg" },
             { category: "Studs & Markings", name: "Plastic Parking Studs", desc: "Size: 3\" W X 8\" L X 10 MM T", img: "parking-stud.jpg" },
-            { category: "Studs & Markings", name: "Car Park Slot Marking", desc: "Size: 100 / 150 (MM) W", img: "slot-marking.jpg" },
-            { category: "Studs & Markings", name: "Arrow Marking", desc: "Size: 3 / 4 Mtr", img: "arrow-marking.jpg" },
-            { category: "Studs & Markings", name: "Zebra Marking", desc: "Size: 100 / 150 (MM) W", img: "zebra-marking.jpg" },
+            { category: "Signage & Markings", name: "Car Park Slot Marking", desc: "Size: 100 / 150 (MM) W", img: "slot-marking.jpg" },
+            { category: "Signage & Markings", name: "Arrow Marking", desc: "Size: 3 / 4 Mtr", img: "arrow-marking.jpg" },
+            { category: "Signage & Markings", name: "Zebra Marking", desc: "Size: 100 / 150 (MM) W", img: "zebra-marking.jpg" },
 
             // --- Electronics & Solar ---
             { category: "Electronics & Solar", name: "Solar Blinkers & Flasher", desc: "Includes Charger", img: "solar-blinker.jpg" },
@@ -768,14 +768,14 @@
 
             // --- Safety Gear & Accessories ---
             { category: "Safety Gear", name: "Wheel Lock", desc: "Includes: 3 Keys", img: "wheel-lock.jpg" },
-            { category: "Safety Gear", name: "Reflective Jacket", desc: "Size: 1\" / 2\" Reflective", img: "safety-jacket.jpg" },
-            { category: "Safety Gear", name: "Barricade Tape", desc: "Size: 3\" X 100 / 250 / 500 Mtr", img: "barricade-tape.jpg" },
+            { category: "PPE", name: "Reflective Jacket", desc: "Size: 1\" / 2\" Reflective", img: "safety-jacket.jpg" },
+            { category: "Signage & Markings", name: "Barricade Tape", desc: "Size: 3\" X 100 / 250 / 500 Mtr", img: "barricade-tape.jpg" },
             { category: "Safety Gear", name: "Regular Baton", desc: "Size: 12\" / 16\" / 21\"", img: "baton.jpg" },
             { category: "Safety Gear", name: "Rechargeable Baton", desc: "Size: 12\" / 16\" / 21\"", img: "baton.jpg" },
             { category: "Safety Gear", name: "Q Manager", desc: "Colors: Blue / Black / Red", img: "q-manager.jpg" },
-            { category: "Safety Gear", name: "Floor Stand", desc: "Color: Yellow (Plain / Printed)", img: "floor-stand.jpg" },
+            { category: "Signage & Markings", name: "Floor Stand", desc: "Color: Yellow (Plain / Printed)", img: "floor-stand.jpg" },
             { category: "Safety Gear", name: "Cable Protector", desc: "Size: 2 / 3 / 4 / 5 Channel", img: "cable-protector.jpg" },
-            { category: "Safety Gear", name: "Safety Signages", desc: "Various standard traffic symbols", img: "signage.jpg" },
+            { category: "Signage & Markings", name: "Safety Signages", desc: "Various standard traffic symbols", img: "signage.jpg" },
 
             // --- Dock Bumpers ---
             { category: "Dock Bumpers", name: "D Type Rubber Dock Bumper", desc: "Size: 150x150x500 / 1000 L (MM)", img: "dock-bumper.jpg" },
@@ -819,7 +819,31 @@
         ];
 
         const imageBasePath = "product-images/";
-        const categories = ["All Products", ...new Set(catalog.map(item => item.category))];
+        const categoryPreviewImage = {
+            "PPE": "safety-jacket.jpg",
+            "Signage & Markings": "signage.jpg"
+        };
+        const categoryOrder = [
+            "Speed Breakers",
+            "Corner & Wall Guards",
+            "Wheel Stoppers",
+            "Safety Mirrors",
+            "Bollards & Posts",
+            "Traffic Cones",
+            "Studs & Markings",
+            "PPE",
+            "Signage & Markings",
+            "Electronics & Solar",
+            "Safety Gear",
+            "Dock Bumpers",
+            "Barriers & Fencing"
+        ];
+        const uniqueCategories = [...new Set(catalog.map(item => item.category))];
+        const categories = [
+            "All Products",
+            ...categoryOrder.filter(category => uniqueCategories.includes(category)),
+            ...uniqueCategories.filter(category => !categoryOrder.includes(category))
+        ];
         let activeCategory = "All Products";
 
         function init() {
@@ -904,11 +928,12 @@
                 .forEach(category => {
                     const items = catalog.filter(product => product.category === category);
                     const preview = items[0];
+                    const previewImage = categoryPreviewImage[category] || preview.img;
                     const card = document.createElement('article');
                     card.className = 'category-card-home';
                     card.innerHTML = `
                         <div class="home-category-image">
-                            <img src="${getImagePath(preview.img)}" alt="${category}" loading="lazy" onerror="handleImageError(this)">
+                            <img src="${getImagePath(previewImage)}" alt="${category}" loading="lazy" onerror="handleImageError(this)">
                         </div>
                         <h4>${category}</h4>
                         <p>${items.length} product options and size variants available in this category.</p>
