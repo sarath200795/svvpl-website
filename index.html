@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVPPL - Professional Safety Solutions</title>
+    <style>
+        :root {
+            --primary: #1a4538;
+            --secondary: #e49b39;
+            --accent-green: #619b5e;
+            --light-bg: #f5f2eb;
+            --dark-text: #1a4538;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+        
+        * { box-sizing: border-box; }
+
+        html { min-height: 100%; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0 0 96px;
+            background-color: #f5f2eb; 
+            color: #1a4538;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            background-color: #f5f2eb; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand img {
+            height: 75px; 
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply; 
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            color: #1a4538;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .brand-text p {
+            margin: 0;
+            color: #619b5e;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-tabs { display: flex; gap: 10px; }
+        .nav-tabs button {
+            background: none; border: none; padding: 10px 20px; font-size: 1rem; font-weight: 600;
+            color: #666; cursor: pointer; border-radius: var(--border-radius); transition: var(--transition);
+        }
+        .nav-tabs button:hover, .nav-tabs button.active {
+            background-color: rgba(26, 69, 56, 0.08); color: #1a4538;
+        }
+
+        .welcome-strip {
+            background: linear-gradient(90deg, rgba(26, 69, 56, 0.08), rgba(97, 155, 94, 0.14), rgba(228, 155, 57, 0.08));
+            border-bottom: 1px solid rgba(26, 69, 56, 0.08);
+        }
+
+        .welcome-strip-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 14px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px 20px;
+            flex-wrap: wrap;
+        }
+
+        .welcome-strip strong {
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+        }
+
+        .welcome-strip p {
+            margin: 0;
+            color: #35574c;
+            font-weight: 500;
+        }
+
+        /* --- Main Layout --- */
+        main { max-width: 1400px; width: 100%; margin: 40px auto; padding: 0 5%; min-height: 60vh; flex: 1; }
+        .tab-content { display: none; animation: fadeIn 0.4s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .home-shell { display: flex; flex-direction: column; gap: 30px; }
+
+        .home-hero {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f2eb 52%, #eef5ec 100%);
+            border: 1px solid rgba(26, 69, 56, 0.08);
+            border-radius: 22px;
+            padding: 32px;
+            box-shadow: 0 16px 35px rgba(26, 69, 56, 0.08);
+        }
+
+        .home-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: #619b5e;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .home-copy h2 {
+            margin: 0 0 16px;
+            font-size: clamp(2rem, 4vw, 3.4rem);
+            line-height: 1.05;
+            color: #15392f;
+        }
+
+        .home-copy p {
+            margin: 0;
+            max-width: 700px;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #4f665f;
+        }
+
+        .home-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(120px, 1fr));
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid rgba(26, 69, 56, 0.1);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 8px 20px rgba(26, 69, 56, 0.06);
+        }
+
+        .stat-card strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #e49b39;
+            font-size: 1.55rem;
+        }
+
+        .stat-card span {
+            color: #4d645c;
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .tips-panel {
+            background: #1a4538;
+            color: white;
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .section-heading h3 {
+            margin: 0;
+            color: #1a4538;
+            font-size: 1.5rem;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: #5f6e68;
+            font-weight: 500;
+        }
+
+        .tips-panel .section-heading h3,
+        .tips-panel .section-heading p {
+            color: white;
+        }
+
+        .tips-window {
+            position: relative;
+            overflow: hidden;
+            height: 320px;
+            mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+        }
+
+        .tips-track {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            animation: scrollTips 30s linear infinite;
+        }
+
+        .tips-window:hover .tips-track {
+            animation-play-state: paused;
+        }
+
+        .tip-card {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+        }
+
+        .tip-number {
+            flex: 0 0 auto;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e49b39;
+            color: #1a4538;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+        }
+
+        .tip-card p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        @keyframes scrollTips {
+            from { transform: translateY(0); }
+            to { transform: translateY(-50%); }
+        }
+
+        .home-categories {
+            background: white;
+            border-radius: 22px;
+            padding: 32px;
+            border: 1px solid rgba(26, 69, 56, 0.08);
+            box-shadow: 0 16px 35px rgba(26, 69, 56, 0.06);
+        }
+
+        .category-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .category-card-home {
+            background: linear-gradient(180deg, #ffffff, #f8f7f2);
+            border: 1px solid rgba(26, 69, 56, 0.08);
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: var(--transition);
+        }
+
+        .category-card-home:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(26, 69, 56, 0.08);
+            border-color: rgba(228, 155, 57, 0.45);
+        }
+
+        .home-category-image {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 14px;
+            border: 1px solid rgba(26, 69, 56, 0.08);
+            overflow: hidden;
+        }
+
+        .home-category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 12px;
+        }
+
+        .category-card-home h4 {
+            margin: 0;
+            font-size: 1.05rem;
+            color: #1a4538;
+        }
+
+        .category-card-home p {
+            margin: 0;
+            color: #5b6d67;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .home-category-btn {
+            margin-top: auto;
+            background: #e49b39;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .home-category-btn:hover {
+            background: #c78329;
+        }
+
+        /* --- Product Catalog Layout --- */
+        .catalog-container { display: flex; gap: 40px; align-items: flex-start; }
+        
+        .category-sidebar {
+            flex: 0 0 250px; background: transparent; padding: 20px 0;
+            position: sticky; top: 130px;
+            max-height: calc(100vh - 150px); overflow-y: auto;
+        }
+        
+        /* Custom scrollbar for sidebar */
+        .category-sidebar::-webkit-scrollbar { width: 6px; }
+        .category-sidebar::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); border-radius: 10px; }
+        .category-sidebar::-webkit-scrollbar-thumb { background: #1a4538; border-radius: 10px; }
+
+        .category-sidebar h3 { margin-top: 0; color: #1a4538; border-bottom: 2px solid rgba(26, 69, 56, 0.1); padding-bottom: 15px; }
+        .category-list { list-style: none; padding: 0; margin: 0; }
+        .category-list li {
+            padding: 10px 15px; margin-bottom: 5px; cursor: pointer; border-radius: var(--border-radius);
+            font-weight: 500; color: #555; transition: var(--transition); font-size: 0.95rem;
+        }
+        .category-list li:hover { background-color: rgba(26, 69, 56, 0.05); color: #1a4538; transform: translateX(5px); }
+        .category-list li.active { background-color: #1a4538; color: white; }
+
+        .products-area { flex: 1; }
+        .category-title { margin-top: 0; color: #1a4538; font-size: 1.8rem; margin-bottom: 25px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+
+        .product-card {
+            background: white; border-radius: var(--border-radius); padding: 15px; text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eaeaea; transition: var(--transition);
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(228, 155, 57, 0.15); border-color: #e49b39; }
+
+        .product-image-container {
+            width: 100%; height: 180px; margin-bottom: 15px; background-color: #fff; border-radius: 6px;
+            overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #f0f0f0;
+        }
+        .product-image-container img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+        .product-image-container.missing-image,
+        .home-category-image.missing-image {
+            background: linear-gradient(135deg, rgba(26, 69, 56, 0.06), rgba(228, 155, 57, 0.12));
+        }
+        .image-fallback {
+            padding: 16px;
+            text-align: center;
+            color: #1a4538;
+            font-size: 0.9rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .product-card h4 { margin: 0 0 8px 0; color: #1a4538; font-size: 1.1rem; }
+        .product-card p { font-size: 0.85rem; color: #555; margin-bottom: 15px; line-height: 1.4; flex-grow: 1; font-weight: bold;}
+
+        .btn-quote {
+            background-color: #1a4538; color: white; border: none; padding: 10px 15px; border-radius: var(--border-radius);
+            font-weight: 600; cursor: pointer; width: 100%; transition: var(--transition);
+        }
+        .btn-quote:hover { background-color: #e49b39; }
+
+        /* --- Modal --- */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(26, 69, 56, 0.7); 
+            z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(4px);
+        }
+        .modal { background: white; padding: 30px; border-radius: 12px; width: 90%; max-width: 500px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); position: relative; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: #999; transition: var(--transition); }
+        .close-btn:hover { color: #1a4538; }
+        .modal h2 { margin-top: 0; color: #1a4538; font-size: 1.4rem; }
+        .product-badge { display: inline-block; background: #f5f2eb; padding: 5px 10px; border-radius: 4px; color: #e49b39; font-weight: bold; margin-bottom: 10px; border: 1px solid rgba(228, 155, 57, 0.3); font-size: 0.9rem;}
+        .product-desc-badge { display: block; color: #555; font-size: 0.85rem; margin-bottom: 20px; font-weight: bold;}
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; color: #1a4538; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #e49b39; box-shadow: 0 0 0 2px rgba(228, 155, 57, 0.2); }
+        .form-group textarea { resize: vertical; height: 80px; }
+        .submit-btn { background-color: #e49b39; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: var(--transition); margin-top: 10px; }
+        .submit-btn:hover { background-color: #c78329; }
+
+        .address-dock {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1100;
+            background: rgba(26, 69, 56, 0.96);
+            color: white;
+            border-top: 3px solid #e49b39;
+            box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.16);
+            backdrop-filter: blur(8px);
+        }
+
+        .address-dock-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px 30px;
+            flex-wrap: wrap;
+            font-size: 0.92rem;
+        }
+
+        .address-dock strong {
+            color: #ffd794;
+        }
+
+        .address-dock span {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* --- Footer --- */
+        footer { background-color: #1a4538; color: white; padding: 50px 5%; margin-top: 60px; border-top: 4px solid #e49b39; }
+        .footer-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+        .footer-grid h4 { color: #e49b39; margin-top: 0; font-size: 1.2rem;}
+        .footer-grid p, .footer-grid li { font-size: 0.95rem; line-height: 1.8; color: #e0e0e0; }
+
+        @media (max-width: 1024px) {
+            .catalog-container { flex-direction: column; }
+
+            .category-sidebar {
+                position: static;
+                top: auto;
+                max-height: none;
+                width: 100%;
+                flex: 1 1 auto;
+            }
+
+            .home-layout { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding-bottom: 126px; }
+
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .nav-tabs { flex-wrap: wrap; }
+
+            main {
+                margin: 28px auto;
+                padding: 0 4%;
+            }
+
+            .welcome-strip-inner { padding: 14px 4%; }
+            .home-hero, .home-categories { padding: 22px; }
+            .home-stats { grid-template-columns: 1fr; }
+            .tips-window { height: 280px; }
+
+            .address-dock-inner {
+                padding: 12px 4%;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .product-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <img src="svppl logo.jpeg" alt="SVPPL Logo" onerror="this.style.display='none'; this.nextElementSibling.style.marginLeft='0';">
+                <div class="brand-text">
+                    <h1>SVPPL</h1>
+                    <p>SRIVAYUPUTRA PRASANNA</p>
+                </div>
+            </div>
+            <nav class="nav-tabs">
+                <button class="active" data-tab="home-tab" onclick="switchTab('home-tab', this)">Home</button>
+                <button data-tab="products-tab" onclick="switchTab('products-tab', this)">Products</button>
+                <button data-tab="services-tab" onclick="switchTab('services-tab', this)">Services</button>
+                <button data-tab="telematics-tab" onclick="switchTab('telematics-tab', this)">Telematics</button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="welcome-strip">
+        <div class="welcome-strip-inner">
+            <strong>Welcome to SVPPL Safety Solutions</strong>
+            <p>Helping roads, parking areas, warehouses, and industrial sites stay safer every day.</p>
+        </div>
+    </section>
+
+    <main>
+        <section id="home-tab" class="tab-content active">
+            <div class="home-shell">
+                <div class="home-hero">
+                    <div class="home-layout">
+                        <div class="home-copy">
+                            <p class="eyebrow">Traffic Safety and Site Protection</p>
+                            <h2>Safer movement starts with better visibility, control, and protection.</h2>
+                            <p>SVPPL supplies dependable traffic safety, parking control, and worksite protection products that help roads, facilities, warehouses, and industrial zones reduce risk and improve safety compliance.</p>
+                            <div class="home-stats">
+                                <div class="stat-card">
+                                    <strong>15</strong>
+                                    <span>Auto-scrolling safety tips</span>
+                                </div>
+                                <div class="stat-card">
+                                    <strong>11</strong>
+                                    <span>Catalog categories to browse</span>
+                                </div>
+                                <div class="stat-card">
+                                    <strong>41+</strong>
+                                    <span>Product visuals already loaded</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tips-panel">
+                            <div class="section-heading">
+                                <div>
+                                    <h3>Daily Safety Tips</h3>
+                                </div>
+                                <p>Pause on hover to read.</p>
+                            </div>
+                            <div class="tips-window">
+                                <div class="tips-track" id="tipsTrack"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="home-categories">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Product Categories</h3>
+                            <p>Open any category to jump directly into the product catalog.</p>
+                        </div>
+                    </div>
+                    <div class="category-showcase" id="homeCategoryGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="products-tab" class="tab-content">
+            <div class="catalog-container">
+                <aside class="category-sidebar">
+                    <h3>Categories</h3>
+                    <ul class="category-list" id="categoryList"></ul>
+                </aside>
+                
+                <div class="products-area">
+                    <h2 class="category-title" id="currentCategoryTitle">All Products</h2>
+                    <div class="product-grid" id="productGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services-tab" class="tab-content">
+            <h2>Professional Safety Services</h2>
+            <p>Our comprehensive safety solutions ensure complete compliance with OHS standards.</p>
+        </section>
+
+        <section id="telematics-tab" class="tab-content">
+            <h2>Telematics & Tracking Solutions</h2>
+            <p>Advanced tracking, fleet management, and real-time safety monitoring.</p>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="quoteModal">
+        <div class="modal">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>Request Quotation</h2>
+            <div class="product-badge" id="modalProductName">Product Name</div>
+            <div class="product-desc-badge" id="modalProductDesc">Specs</div>
+            
+            <form id="quoteForm" onsubmit="submitQuote(event)">
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" id="qName" required>
+                </div>
+                <div class="form-group">
+                    <label>Company Name *</label>
+                    <input type="text" id="qCompany" required>
+                </div>
+                <div style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Email ID *</label>
+                        <input type="email" id="qEmail" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Contact No. *</label>
+                        <input type="tel" id="qPhone" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Required Quantity *</label>
+                    <input type="number" id="qQty" required min="1">
+                </div>
+                <div class="form-group">
+                    <label>Additional Requirements</label>
+                    <textarea id="qDesc" placeholder="Any specific colors or variations..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Request</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="address-dock">
+        <div class="address-dock-inner">
+            <div><strong>Corporate Office:</strong> <span>Bengaluru</span> | <strong>Branch Office:</strong> <span>Bellary</span></div>
+            <div><strong>Call:</strong> <span>+91 86604 17017 / +91 81233 95670</span> | <strong>Email:</strong> <span>srivayuputtraprasanna@gmail.com</span></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>Corporate Office</h4>
+                <p>H No 33/9th Cross Bhuvipalyamahalaxmi Puram<br>Bangalore-560086</p>
+            </div>
+            <div>
+                <h4>Branch Office</h4>
+                <p>Sri Vayuputra Prasanna<br>Vidyanagar 5th Cross Old Airport Road<br>Bellary 583101</p>
+            </div>
+            <div>
+                <h4>Contact Details</h4>
+                <p>📞 +91 86604 17017<br>📞 +91 81233 95670<br>✉️ srivayuputtraprasanna@gmail.com</p>
+                <p style="color: #e49b39; font-weight: bold;">GSTIN: 29GVZPS7086C1ZF</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FULLY UN-AGGREGATED CATALOG DATA
+        // Note: I have reused generic image names. You can duplicate your photos and name them to match, 
+        // or just use one image for a category and name it accordingly.
+        const catalog = [
+            // --- Speed Breakers ---
+            { category: "Speed Breakers", name: "Rubber Speed Breaker", desc: "Size: 350 W X 500 L X 50 H (MM)", img: "speed-breaker.jpg" },
+            { category: "Speed Breakers", name: "Rubber Speed Breaker", desc: "Size: 415 W X 500 L X 50 H (MM)", img: "speed-breaker.jpg" },
+            { category: "Speed Breakers", name: "Rubber Speed Breaker", desc: "Size: 400 W X 500 L X 50 H (MM)", img: "speed-breaker.jpg" },
+            { category: "Speed Breakers", name: "Rubber Speed Breaker", desc: "Size: 300 W X 1000 L X 60 H (MM)", img: "speed-breaker.jpg" },
+            { category: "Speed Breakers", name: "Rubber Speed Breaker", desc: "Size: 410 W X 500 L X 75 H (MM)", img: "speed-breaker.jpg" },
+            { category: "Speed Breakers", name: "Rubber Speed Breaker", desc: "Size: 415 W X 500 L X 75 H (MM)", img: "speed-breaker.jpg" },
+            { category: "Speed Breakers", name: "Rubber Speed Breaker", desc: "Size: 420 W X 500 L X 75 H (MM)", img: "speed-breaker.jpg" },
+            { category: "Speed Breakers", name: "Plastic Speed Breaker", desc: "Size: 350 W X 250 L X 50 H (MM)", img: "plastic-breaker.jpg" },
+            { category: "Speed Breakers", name: "Plastic Speed Breaker", desc: "Size: 370 W X 500 L X 75 H (MM)", img: "plastic-breaker.jpg" },
+            { category: "Speed Breakers", name: "Plastic Speed Breaker", desc: "Size: 750 W X 250 L X 75 H (MM)", img: "plastic-breaker.jpg" },
+
+            // --- Corner & Pillar Guards ---
+            { category: "Corner & Wall Guards", name: "Rubber Corner Guard", desc: "Size: 75 L X 75 B X 15 T X 800 H (MM)", img: "corner-guard.jpg" },
+            { category: "Corner & Wall Guards", name: "Rubber Corner Guard", desc: "Size: 90 L X 90 B X 25 T X 800 H (MM)", img: "corner-guard.jpg" },
+            { category: "Corner & Wall Guards", name: "Rubber Corner Guard", desc: "Size: 100 L X 100 B X 8 T X 800 H (MM)", img: "corner-guard.jpg" },
+            { category: "Corner & Wall Guards", name: "Rubber Round Pillar Guard", desc: "Size: 150 W x 20 T x 1000L (MM)", img: "pillar-guard.jpg" },
+            { category: "Corner & Wall Guards", name: "Rubber Round Pillar Guard", desc: "Size: 200 W x 20 T x 1000L (MM)", img: "pillar-guard.jpg" },
+            { category: "Corner & Wall Guards", name: "Rubber Round Pillar Guard", desc: "Size: 200 W x 30 T x 1000L (MM)", img: "pillar-guard.jpg" },
+
+            // --- Wheel Stoppers ---
+            { category: "Wheel Stoppers", name: "Rubber Car Wheel Stopper", desc: "Size: 120 W X 600 L X 100 H (MM)", img: "wheel-stopper.jpg" },
+            { category: "Wheel Stoppers", name: "Rubber Car Wheel Stopper", desc: "Size: 100 W X 500 L X 100 H (MM)", img: "wheel-stopper.jpg" },
+            { category: "Wheel Stoppers", name: "Rubber Car Wheel Stopper", desc: "Size: 100 W X 500 L X 25 H (MM)", img: "wheel-stopper.jpg" },
+            { category: "Wheel Stoppers", name: "Rubber Car Wheel Stopper", desc: "Size: 100 W X 1000 L X 20 H (MM)", img: "wheel-stopper.jpg" },
+            { category: "Wheel Stoppers", name: "Truck Wheel Chock", desc: "Size: 160 W X 240 L X 190 H (MM)", img: "wheel-chock.jpg" },
+
+            // --- Mirrors ---
+            { category: "Safety Mirrors", name: "Convex Mirror", desc: "Size: 12\"", img: "convex-mirror.jpg" },
+            { category: "Safety Mirrors", name: "Convex Mirror", desc: "Size: 16\"", img: "convex-mirror.jpg" },
+            { category: "Safety Mirrors", name: "Convex Mirror", desc: "Size: 18\"", img: "convex-mirror.jpg" },
+            { category: "Safety Mirrors", name: "Convex Mirror", desc: "Size: 24\"", img: "convex-mirror.jpg" },
+            { category: "Safety Mirrors", name: "Convex Mirror", desc: "Size: 26\"", img: "convex-mirror.jpg" },
+            { category: "Safety Mirrors", name: "Convex Mirror", desc: "Size: 30\"", img: "convex-mirror.jpg" },
+            { category: "Safety Mirrors", name: "Convex Mirror", desc: "Size: 32\"", img: "convex-mirror.jpg" },
+            { category: "Safety Mirrors", name: "Convex Mirror", desc: "Size: 36\"", img: "convex-mirror.jpg" },
+            { category: "Safety Mirrors", name: "Convex Mirror", desc: "Size: 40\"", img: "convex-mirror.jpg" },
+            { category: "Safety Mirrors", name: "Convex Mirror", desc: "Size: 48\"", img: "convex-mirror.jpg" },
+            { category: "Safety Mirrors", name: "Dome Mirror", desc: "Type: Quarter Dome", img: "dome-mirror.jpg" },
+            { category: "Safety Mirrors", name: "Dome Mirror", desc: "Type: Half Dome", img: "dome-mirror.jpg" },
+            { category: "Safety Mirrors", name: "Dome Mirror", desc: "Type: Full Dome", img: "dome-mirror.jpg" },
+
+            // --- Bollards & Posts ---
+            { category: "Bollards & Posts", name: "Warning Bollard", desc: "Height: 1100 MM | Weight: 7 Kg", img: "warning-bollard.jpg" },
+            { category: "Bollards & Posts", name: "Spring Post", desc: "Height: 1000 MM", img: "spring-post.jpg" },
+            { category: "Bollards & Posts", name: "Spring Post", desc: "Height: 900 MM", img: "spring-post.jpg" },
+            { category: "Bollards & Posts", name: "Spring Post", desc: "Height: 750 MM", img: "spring-post.jpg" },
+            { category: "Bollards & Posts", name: "Spring Post", desc: "Height: 300 MM", img: "spring-post.jpg" },
+            { category: "Bollards & Posts", name: "Bollard With Message Plate", desc: "Height: 980 MM | Weight: 3 Kg", img: "message-bollard.jpg" },
+            { category: "Bollards & Posts", name: "Bollard With Message Plate", desc: "Height: 1200 MM | Weight: 12.5 Kg", img: "message-bollard.jpg" },
+
+            // --- Traffic Cones ---
+            { category: "Traffic Cones", name: "Traffic PVC Flexible Cone", desc: "Height: 700 MM | Weight: 3 Kg", img: "traffic-cone.jpg" },
+            { category: "Traffic Cones", name: "Traffic Cone Plastic Base", desc: "Height: 750 MM | Weight: 3.2 Kg (Inbuilt Rubber)", img: "traffic-cone.jpg" },
+            { category: "Traffic Cones", name: "Traffic Cone Plastic Base", desc: "Height: 750 MM | Weight: 1.6 / 3.5 Kg (Sand Filling)", img: "traffic-cone.jpg" },
+            { category: "Traffic Cones", name: "Traffic Cone Plastic Base", desc: "Height: 1000 MM | Weight: 1.6 / 3.5 Kg (Sand Filling)", img: "traffic-cone.jpg" },
+            { category: "Traffic Cones", name: "Traffic Cone Rubber Base", desc: "Height: 750 MM | Weight: 1.6 / 4.5 Kg", img: "traffic-cone.jpg" },
+            { category: "Traffic Cones", name: "Traffic Cone Rubber Base", desc: "Height: 1000 MM | Weight: 1.6 / 4.5 Kg", img: "traffic-cone.jpg" },
+            { category: "Traffic Cones", name: "Traffic Cone High Quality", desc: "Height: 750 MM | Weight: 3.7 / 4.8 Kg", img: "traffic-cone.jpg" },
+            { category: "Traffic Cones", name: "Traffic Cone High Quality", desc: "Height: 950 MM | Weight: 5.5 Kg", img: "traffic-cone.jpg" },
+
+            // --- Road Studs & Markings ---
+            { category: "Studs & Markings", name: "Road Studs", desc: "Material: ABS/PC | Colors: White/Yellow/Red", img: "road-stud.jpg" },
+            { category: "Studs & Markings", name: "Solar Road Studs", desc: "Type: With Shank | Color: Red/Yellow", img: "solar-stud.jpg" },
+            { category: "Studs & Markings", name: "Solar Road Studs", desc: "Type: Without Shank | Color: Red/Yellow", img: "solar-stud.jpg" },
+            { category: "Studs & Markings", name: "Plastic Parking Studs", desc: "Size: 3\" W X 8\" L X 10 MM T", img: "parking-stud.jpg" },
+            { category: "Studs & Markings", name: "Car Park Slot Marking", desc: "Size: 100 / 150 (MM) W", img: "slot-marking.jpg" },
+            { category: "Studs & Markings", name: "Arrow Marking", desc: "Size: 3 / 4 Mtr", img: "arrow-marking.jpg" },
+            { category: "Studs & Markings", name: "Zebra Marking", desc: "Size: 100 / 150 (MM) W", img: "zebra-marking.jpg" },
+
+            // --- Electronics & Solar ---
+            { category: "Electronics & Solar", name: "Solar Blinkers & Flasher", desc: "Includes Charger", img: "solar-blinker.jpg" },
+            { category: "Electronics & Solar", name: "Solar Blinkers", desc: "Standalone Units", img: "solar-blinker.jpg" },
+            { category: "Electronics & Solar", name: "UVSM", desc: "Size: 11\" Telescopic Pole | Acc: Torch/Wheel", img: "uvsm.jpg" },
+            { category: "Electronics & Solar", name: "Metal Detector", desc: "Handheld Security Detector", img: "metal-detector.jpg" },
+
+            // --- Safety Gear & Accessories ---
+            { category: "Safety Gear", name: "Wheel Lock", desc: "Includes: 3 Keys", img: "wheel-lock.jpg" },
+            { category: "Safety Gear", name: "Reflective Jacket", desc: "Size: 1\" / 2\" Reflective", img: "safety-jacket.jpg" },
+            { category: "Safety Gear", name: "Barricade Tape", desc: "Size: 3\" X 100 / 250 / 500 Mtr", img: "barricade-tape.jpg" },
+            { category: "Safety Gear", name: "Regular Baton", desc: "Size: 12\" / 16\" / 21\"", img: "baton.jpg" },
+            { category: "Safety Gear", name: "Rechargeable Baton", desc: "Size: 12\" / 16\" / 21\"", img: "baton.jpg" },
+            { category: "Safety Gear", name: "Q Manager", desc: "Colors: Blue / Black / Red", img: "q-manager.jpg" },
+            { category: "Safety Gear", name: "Floor Stand", desc: "Color: Yellow (Plain / Printed)", img: "floor-stand.jpg" },
+            { category: "Safety Gear", name: "Cable Protector", desc: "Size: 2 / 3 / 4 / 5 Channel", img: "cable-protector.jpg" },
+            { category: "Safety Gear", name: "Safety Signages", desc: "Various standard traffic symbols", img: "signage.jpg" },
+
+            // --- Dock Bumpers ---
+            { category: "Dock Bumpers", name: "D Type Rubber Dock Bumper", desc: "Size: 150x150x500 / 1000 L (MM)", img: "dock-bumper.jpg" },
+            { category: "Dock Bumpers", name: "Square Type Rubber Dock Bumper", desc: "Size: 150x150x500 / 1000 L (MM)", img: "dock-bumper.jpg" },
+
+            // --- Barriers & Fencing ---
+            { category: "Barriers & Fencing", name: "Electronic Boom Barrier", desc: "Length: 4 Mtr / 5 Mtr / 6 Mtr", img: "boom-barrier.jpg" },
+            { category: "Barriers & Fencing", name: "Manual Boom Barrier", desc: "Length: 4 Mtr / 5 Mtr / 6 Mtr", img: "boom-barrier.jpg" },
+            { category: "Barriers & Fencing", name: "Fence Barrier", desc: "Length: 3.5 Mtr / 5 Mtr / 6 Mtr", img: "fence-barrier.jpg" },
+            { category: "Barriers & Fencing", name: "Heavy Duty Barrier (Water Fillable)", desc: "Size: 500 W X 2010 L X 1210 H (MM)", img: "heavy-barrier.jpg" },
+            { category: "Barriers & Fencing", name: "Heavy Duty Barrier (Water Fillable)", desc: "Size: 500 W X 2000 L X 1200 H (MM)", img: "heavy-barrier.jpg" },
+            { category: "Barriers & Fencing", name: "Heavy Duty Barrier", desc: "Size: 350 W X 1060 L X 855 H (MM)", img: "heavy-barrier.jpg" },
+            { category: "Barriers & Fencing", name: "Heavy Duty Barrier", desc: "Size: 440 W X 1850 L X 1885 H (MM)", img: "heavy-barrier.jpg" },
+            { category: "Barriers & Fencing", name: "Modular Barrier", desc: "Interlocking", img: "modular-barrier.jpg" },
+            { category: "Barriers & Fencing", name: "Jersey Barrier", desc: "L-Shape", img: "jersey-barrier.jpg" },
+            { category: "Barriers & Fencing", name: "Portable Barrier", desc: "Size: 350 W X 1000 L X 750 H (MM)", img: "portable-barrier.jpg" },
+            { category: "Barriers & Fencing", name: "Barricades", desc: "Interlocking", img: "barricade.jpg" },
+            { category: "Barriers & Fencing", name: "Message Bollards", desc: "Caution Under Construction", img: "message-bollard-barrier.jpg" },
+            { category: "Barriers & Fencing", name: "Metro Barrier", desc: "Size: 580 W X 2000 L X 1000 H (MM)", img: "metro-barrier.jpg" },
+            { category: "Barriers & Fencing", name: "Safety Fence", desc: "Size: 50 Mtr Roll", img: "safety-fence.jpg" },
+            { category: "Barriers & Fencing", name: "Expandable Barrier", desc: "Length (Open): 2.54 Mtr", img: "expandable-barrier.jpg" },
+            { category: "Barriers & Fencing", name: "Expandable Barrier", desc: "Length (Open): 2.5 Mtr", img: "expandable-barrier.jpg" }
+        ];
+
+        const safetyTips = [
+            "Always reduce speed near blind corners, parking ramps, and pedestrian crossings.",
+            "Use convex mirrors in low-visibility turns to prevent collisions.",
+            "Place wheel stoppers correctly so parked vehicles do not roll forward.",
+            "Install traffic cones and barricades early before maintenance work starts.",
+            "Keep reflective jackets available for guards, loaders, and night-shift staff.",
+            "Inspect boom barriers and access control systems before peak traffic hours.",
+            "Replace damaged road studs and markings before visibility drops in rain.",
+            "Use warning bollards to guide vehicles away from restricted or unsafe zones.",
+            "Check cable protectors often to avoid trip hazards and wire damage.",
+            "Make sure floor stands and signages are visible from a safe distance.",
+            "Keep dock bumpers in good condition to protect both vehicles and structures.",
+            "Use solar blinkers in low-light work zones to improve driver awareness.",
+            "Mark pedestrian walkways clearly in warehouses and parking facilities.",
+            "Do routine checks on safety barriers after heavy vehicle impact.",
+            "Train site teams to report missing or shifted safety equipment immediately."
+        ];
+
+        const imageBasePath = "product-images/";
+        const categories = ["All Products", ...new Set(catalog.map(item => item.category))];
+        let activeCategory = "All Products";
+
+        function init() {
+            renderSafetyTips();
+            renderHomeCategories();
+            renderCategories();
+            renderProducts(activeCategory);
+            normalizeFooterContact();
+        }
+
+        function switchTab(tabId, button) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-tabs button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (button) button.classList.add('active');
+        }
+
+        function getImagePath(filename) {
+            return `${imageBasePath}${filename}`;
+        }
+
+        function handleImageError(img) {
+            const container = img.closest('.product-image-container, .home-category-image');
+            if (!container) return;
+
+            img.remove();
+            container.classList.add('missing-image');
+
+            if (!container.querySelector('.image-fallback')) {
+                const fallback = document.createElement('div');
+                fallback.className = 'image-fallback';
+                fallback.textContent = 'Catalog image not available';
+                container.appendChild(fallback);
+            }
+        }
+
+        function setActiveCategory(category) {
+            activeCategory = category;
+            document.getElementById('currentCategoryTitle').innerText = category;
+            renderCategories();
+            renderProducts(category);
+        }
+
+        function renderCategories() {
+            const list = document.getElementById('categoryList');
+            list.innerHTML = '';
+            
+            categories.forEach(cat => {
+                const li = document.createElement('li');
+                li.innerText = cat;
+                if(cat === activeCategory) li.classList.add('active');
+                
+                li.onclick = () => {
+                    setActiveCategory(cat);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                };
+                list.appendChild(li);
+            });
+        }
+
+        function renderSafetyTips() {
+            const track = document.getElementById('tipsTrack');
+            track.innerHTML = '';
+
+            [...safetyTips, ...safetyTips].forEach((tip, index) => {
+                const card = document.createElement('div');
+                card.className = 'tip-card';
+                card.innerHTML = `
+                    <div class="tip-number">${String((index % safetyTips.length) + 1).padStart(2, '0')}</div>
+                    <p>${tip}</p>
+                `;
+                track.appendChild(card);
+            });
+        }
+
+        function renderHomeCategories() {
+            const grid = document.getElementById('homeCategoryGrid');
+            grid.innerHTML = '';
+
+            categories
+                .filter(category => category !== "All Products")
+                .forEach(category => {
+                    const items = catalog.filter(product => product.category === category);
+                    const preview = items[0];
+                    const card = document.createElement('article');
+                    card.className = 'category-card-home';
+                    card.innerHTML = `
+                        <div class="home-category-image">
+                            <img src="${getImagePath(preview.img)}" alt="${category}" loading="lazy" onerror="handleImageError(this)">
+                        </div>
+                        <h4>${category}</h4>
+                        <p>${items.length} product options and size variants available in this category.</p>
+                    `;
+
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'home-category-btn';
+                    button.textContent = 'View Category';
+                    button.onclick = () => openCategoryFromHome(category);
+
+                    card.appendChild(button);
+                    grid.appendChild(card);
+                });
+        }
+
+        function openCategoryFromHome(category) {
+            setActiveCategory(category);
+            const productsButton = document.querySelector('.nav-tabs button[data-tab="products-tab"]');
+            switchTab('products-tab', productsButton);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function normalizeFooterContact() {
+            const contactParagraph = document.querySelector('footer .footer-grid > div:last-child p:first-of-type');
+            if (contactParagraph) {
+                contactParagraph.innerHTML = 'Phone: +91 86604 17017<br>Phone: +91 81233 95670<br>Email: srivayuputtraprasanna@gmail.com';
+            }
+        }
+
+        function renderProducts(categoryFilter) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+            
+            const filtered = categoryFilter === "All Products" 
+                ? catalog 
+                : catalog.filter(p => p.category === categoryFilter);
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image-container">
+                        <img src="${getImagePath(product.img)}" alt="${product.name}" loading="lazy" onerror="handleImageError(this)">
+                    </div>
+                    <div>
+                        <h4>${product.name}</h4>
+                        <p>${product.desc}</p>
+                    </div>
+                    <button class="btn-quote" onclick="openModal('${product.name}', '${product.desc}')">Request Quote</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openModal(productName, productDesc) {
+            document.getElementById('modalProductName').innerText = productName;
+            document.getElementById('modalProductDesc').innerText = productDesc;
+            document.getElementById('quoteModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('quoteModal').style.display = 'none';
+            document.getElementById('quoteForm').reset();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('quoteModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        function submitQuote(event) {
+            event.preventDefault(); 
+            
+            const product = document.getElementById('modalProductName').innerText;
+            const descSpec = document.getElementById('modalProductDesc').innerText;
+            const name = document.getElementById('qName').value;
+            const company = document.getElementById('qCompany').value;
+            const email = document.getElementById('qEmail').value;
+            const phone = document.getElementById('qPhone').value;
+            const qty = document.getElementById('qQty').value;
+            const addDesc = document.getElementById('qDesc').value;
+
+            const subject = encodeURIComponent(`Quotation Request: ${product} - ${company}`);
+            const body = encodeURIComponent(
+`Hello SVPPL Team,
+
+I would like to request a quotation for the following product:
+
+----------------------------------------
+PRODUCT DETAILS
+----------------------------------------
+Product Name: ${product}
+Specification: ${descSpec}
+Quantity Required: ${qty}
+
+Additional Requirements / Notes: 
+${addDesc || "N/A"}
+
+----------------------------------------
+CONTACT DETAILS
+----------------------------------------
+Name: ${name}
+Company Name: ${company}
+Email ID: ${email}
+Contact No: ${phone}
+
+Looking forward to your prompt response.
+
+Best Regards,
+${name}`
+            );
+
+            window.location.href = `mailto:srivayuputtraprasanna@gmail.com?subject=${subject}&body=${body}`;
+            closeModal();
+        }
+
+        init();
+    </script>
+</body>
+</html>
