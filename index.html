@@ -541,7 +541,7 @@
     <section class="welcome-strip">
         <div class="welcome-strip-inner">
             <strong>Welcome to SVPPL Safety Solutions</strong>
-            <p>Helping roads, parking areas, warehouses, and industrial sites stay safer every day.</p>
+            <p>Helping roads, warehouses, and industrial teams stay safer with traffic products, PPE, and signages.</p>
         </div>
     </section>
 
@@ -551,21 +551,21 @@
                 <div class="home-hero">
                     <div class="home-layout">
                         <div class="home-copy">
-                            <p class="eyebrow">Traffic Safety and Site Protection</p>
-                            <h2>Safer movement starts with better visibility, control, and protection.</h2>
-                            <p>SVPPL supplies dependable traffic safety, parking control, and worksite protection products that help roads, facilities, warehouses, and industrial zones reduce risk and improve safety compliance.</p>
+                            <p class="eyebrow">Traffic Safety, PPE and Signages</p>
+                            <h2>Safer sites need better visibility, protection, and clear communication.</h2>
+                            <p>SVPPL supplies dependable traffic safety systems, PPE essentials, and printing or signage solutions that help roads, facilities, warehouses, and industrial zones improve compliance and reduce risk.</p>
                             <div class="home-stats">
                                 <div class="stat-card">
                                     <strong>15</strong>
                                     <span>Auto-scrolling safety tips</span>
                                 </div>
                                 <div class="stat-card">
-                                    <strong>11</strong>
+                                    <strong id="categoryCount">13</strong>
                                     <span>Catalog categories to browse</span>
                                 </div>
                                 <div class="stat-card">
-                                    <strong>41+</strong>
-                                    <span>Product visuals already loaded</span>
+                                    <strong id="imageCount">51</strong>
+                                    <span>Product visuals currently loaded</span>
                                 </div>
                             </div>
                         </div>
@@ -686,9 +686,7 @@
     </footer>
 
     <script>
-        // FULLY UN-AGGREGATED CATALOG DATA
-        // Note: I have reused generic image names. You can duplicate your photos and name them to match, 
-        // or just use one image for a category and name it accordingly.
+        // Catalog data refreshed from the latest Catalogue-1.pdf product set.
         const catalog = [
             // --- Speed Breakers ---
             { category: "Speed Breakers", name: "Rubber Speed Breaker", desc: "Size: 350 W X 500 L X 50 H (MM)", img: "speed-breaker.jpg" },
@@ -751,14 +749,26 @@
             { category: "Traffic Cones", name: "Traffic Cone High Quality", desc: "Height: 750 MM | Weight: 3.7 / 4.8 Kg", img: "traffic-cone.jpg" },
             { category: "Traffic Cones", name: "Traffic Cone High Quality", desc: "Height: 950 MM | Weight: 5.5 Kg", img: "traffic-cone.jpg" },
 
-            // --- Road Studs & Markings ---
+            // --- Studs & Markings ---
             { category: "Studs & Markings", name: "Road Studs", desc: "Material: ABS/PC | Colors: White/Yellow/Red", img: "road-stud.jpg" },
             { category: "Studs & Markings", name: "Solar Road Studs", desc: "Type: With Shank | Color: Red/Yellow", img: "solar-stud.jpg" },
             { category: "Studs & Markings", name: "Solar Road Studs", desc: "Type: Without Shank | Color: Red/Yellow", img: "solar-stud.jpg" },
             { category: "Studs & Markings", name: "Plastic Parking Studs", desc: "Size: 3\" W X 8\" L X 10 MM T", img: "parking-stud.jpg" },
-            { category: "Signage & Markings", name: "Car Park Slot Marking", desc: "Size: 100 / 150 (MM) W", img: "slot-marking.jpg" },
-            { category: "Signage & Markings", name: "Arrow Marking", desc: "Size: 3 / 4 Mtr", img: "arrow-marking.jpg" },
-            { category: "Signage & Markings", name: "Zebra Marking", desc: "Size: 100 / 150 (MM) W", img: "zebra-marking.jpg" },
+
+            // --- Printing & Signages ---
+            { category: "Printing & Signages", name: "Eco Vinyl Printing", desc: "Large-format vinyl graphics for branding, safety, and directional messaging", img: "printing-eco-vinyl.jpg" },
+            { category: "Printing & Signages", name: "Reflective Signages", desc: "High-visibility sign boards suited for low-light and outdoor use", img: "printing-reflective-signages.jpg" },
+            { category: "Printing & Signages", name: "Night Glow Signages", desc: "Glow-based emergency and safety sign solutions", img: "printing-night-glow.jpg" },
+            { category: "Printing & Signages", name: "Foamboard Graphics", desc: "Indoor display boards for site communication and promotional graphics", img: "printing-foamboard-graphics.jpg" },
+            { category: "Printing & Signages", name: "LED Signs", desc: "Illuminated sign options for prominent safety and brand visibility", img: "printing-led-signs.jpg" },
+            { category: "Printing & Signages", name: "SS Metal Signs", desc: "Durable stainless steel signage for long-term industrial use", img: "printing-ss-metal-signs.jpg" },
+            { category: "Printing & Signages", name: "Offset Printing & Collateral", desc: "Brochures, flyers, vouchers, bill books, stationery, tags, labels, and stickers", img: "printing-offset.jpg" },
+            { category: "Printing & Signages", name: "Car Park Slot Marking", desc: "Size: 100 / 150 (MM) W", img: "slot-marking.jpg" },
+            { category: "Printing & Signages", name: "Arrow Marking", desc: "Size: 3 / 4 Mtr", img: "arrow-marking.jpg" },
+            { category: "Printing & Signages", name: "Zebra Marking", desc: "Size: 100 / 150 (MM) W", img: "zebra-marking.jpg" },
+            { category: "Printing & Signages", name: "Barricade Tape", desc: "Size: 3\" X 100 / 250 / 500 Mtr", img: "barricade-tape.jpg" },
+            { category: "Printing & Signages", name: "Floor Stand", desc: "Color: Yellow (Plain / Printed)", img: "floor-stand.jpg" },
+            { category: "Printing & Signages", name: "Safety Signages", desc: "Standard traffic, caution, mandatory, and directional signage options", img: "signage.jpg" },
 
             // --- Electronics & Solar ---
             { category: "Electronics & Solar", name: "Solar Blinkers & Flasher", desc: "Includes Charger", img: "solar-blinker.jpg" },
@@ -766,16 +776,18 @@
             { category: "Electronics & Solar", name: "UVSM", desc: "Size: 11\" Telescopic Pole | Acc: Torch/Wheel", img: "uvsm.jpg" },
             { category: "Electronics & Solar", name: "Metal Detector", desc: "Handheld Security Detector", img: "metal-detector.jpg" },
 
+            // --- PPE ---
+            { category: "PPE", name: "Disposable Wears", desc: "Masks, caps, aprons, sleeves, shoe covers, and other disposable safety essentials", img: "ppe-disposable-wears.jpg" },
+            { category: "PPE", name: "Hand Gloves", desc: "Cotton, nitrile, latex, cut-resistant, heat-resistant, and industrial glove options", img: "ppe-hand-gloves.jpg" },
+            { category: "PPE", name: "Body Protection", desc: "Reflective jackets, coveralls, rainwear, safety harnesses, and protective clothing", img: "ppe-body-protection.jpg" },
+            { category: "PPE", name: "Respiratory Mask", desc: "Dust masks, respirators, and face-protection options for industrial environments", img: "ppe-respiratory-mask.jpg" },
+
             // --- Safety Gear & Accessories ---
             { category: "Safety Gear", name: "Wheel Lock", desc: "Includes: 3 Keys", img: "wheel-lock.jpg" },
-            { category: "PPE", name: "Reflective Jacket", desc: "Size: 1\" / 2\" Reflective", img: "safety-jacket.jpg" },
-            { category: "Signage & Markings", name: "Barricade Tape", desc: "Size: 3\" X 100 / 250 / 500 Mtr", img: "barricade-tape.jpg" },
             { category: "Safety Gear", name: "Regular Baton", desc: "Size: 12\" / 16\" / 21\"", img: "baton.jpg" },
             { category: "Safety Gear", name: "Rechargeable Baton", desc: "Size: 12\" / 16\" / 21\"", img: "baton.jpg" },
             { category: "Safety Gear", name: "Q Manager", desc: "Colors: Blue / Black / Red", img: "q-manager.jpg" },
-            { category: "Signage & Markings", name: "Floor Stand", desc: "Color: Yellow (Plain / Printed)", img: "floor-stand.jpg" },
             { category: "Safety Gear", name: "Cable Protector", desc: "Size: 2 / 3 / 4 / 5 Channel", img: "cable-protector.jpg" },
-            { category: "Signage & Markings", name: "Safety Signages", desc: "Various standard traffic symbols", img: "signage.jpg" },
 
             // --- Dock Bumpers ---
             { category: "Dock Bumpers", name: "D Type Rubber Dock Bumper", desc: "Size: 150x150x500 / 1000 L (MM)", img: "dock-bumper.jpg" },
@@ -805,12 +817,12 @@
             "Use convex mirrors in low-visibility turns to prevent collisions.",
             "Place wheel stoppers correctly so parked vehicles do not roll forward.",
             "Install traffic cones and barricades early before maintenance work starts.",
-            "Keep reflective jackets available for guards, loaders, and night-shift staff.",
+            "Keep PPE like gloves, masks, and reflective wear ready for guards, loaders, and site teams.",
             "Inspect boom barriers and access control systems before peak traffic hours.",
             "Replace damaged road studs and markings before visibility drops in rain.",
             "Use warning bollards to guide vehicles away from restricted or unsafe zones.",
             "Check cable protectors often to avoid trip hazards and wire damage.",
-            "Make sure floor stands and signages are visible from a safe distance.",
+            "Make sure floor stands, vinyl graphics, and signages stay visible from a safe distance.",
             "Keep dock bumpers in good condition to protect both vehicles and structures.",
             "Use solar blinkers in low-light work zones to improve driver awareness.",
             "Mark pedestrian walkways clearly in warehouses and parking facilities.",
@@ -820,8 +832,8 @@
 
         const imageBasePath = "product-images/";
         const categoryPreviewImage = {
-            "PPE": "safety-jacket.jpg",
-            "Signage & Markings": "signage.jpg"
+            "PPE": "ppe-body-protection.jpg",
+            "Printing & Signages": "printing-reflective-signages.jpg"
         };
         const categoryOrder = [
             "Speed Breakers",
@@ -832,7 +844,7 @@
             "Traffic Cones",
             "Studs & Markings",
             "PPE",
-            "Signage & Markings",
+            "Printing & Signages",
             "Electronics & Solar",
             "Safety Gear",
             "Dock Bumpers",
@@ -848,6 +860,7 @@
 
         function init() {
             renderSafetyTips();
+            renderHomeStats();
             renderHomeCategories();
             renderCategories();
             renderProducts(activeCategory);
@@ -917,6 +930,11 @@
                 `;
                 track.appendChild(card);
             });
+        }
+
+        function renderHomeStats() {
+            document.getElementById('categoryCount').textContent = categories.filter(category => category !== "All Products").length;
+            document.getElementById('imageCount').textContent = new Set(catalog.map(item => item.img)).size;
         }
 
         function renderHomeCategories() {
